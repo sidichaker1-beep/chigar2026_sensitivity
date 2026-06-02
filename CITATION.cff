@@ -1,0 +1,91 @@
+cff-version: 1.2.0
+message: "If you use this framework or cite this work, please use the metadata below."
+
+type: article
+
+title: "A Pre-Registered Framework for Composite Sensitivity Analysis Under Explicit Null Models: An Illustrative Cross-Domain Case Study"
+
+authors:
+  - family-names: Chigar
+    given-names: Hicham
+    orcid: ""
+
+year: 2026
+
+journal: "Journal of Geophysical Research: Atmospheres"
+publisher:
+  name: "American Geophysical Union (AGU) / Wiley"
+
+status: submitted
+
+abstract: >
+  This study presents a pre-registered composite sensitivity framework
+  for exploratory statistical analysis of pre-specified cross-domain
+  correspondences. The framework comprises four components: pre-registered
+  hypotheses and mapping rules; explicit null models with parameters fixed
+  before data access; a composite sensitivity score defined on the joint
+  hypothesis space; and surrogate distributions obtained from bootstrap
+  resampling and timing-shuffled surrogates. All reported values are
+  conditional on the adopted null models and mapping assumptions. No causal,
+  predictive, or physical inference is claimed. The contribution is the
+  framework itself, not the magnitude of the case-study effect sizes.
+
+keywords:
+  - pre-registration
+  - composite sensitivity analysis
+  - null model testing
+  - surrogate testing
+  - exploratory statistics
+  - JGR Atmospheres
+  - cross-domain correspondence
+  - Monte Carlo
+  - Bonferroni correction
+
+license: "CC-BY-4.0"
+
+repository-code: "https://github.com/[your-username]/chigar2026_sensitivity"
+
+doi: ""
+
+identifiers:
+  - type: url
+    value: "https://zenodo.org/record/[pending]"
+    description: "Zenodo archive (pending release)"
+
+references:
+  - type: article
+    authors:
+      - family-names: Gelaro
+        given-names: R.
+    title: "MERRA-2 Overview: The Modern-Era Retrospective Analysis for Research and Applications, Version 2"
+    journal: "Journal of Climate"
+    volume: 30
+    issue: 14
+    pages: "5419-5454"
+    year: 2017
+    doi: "10.1175/JCLI-D-16-0758.1"
+
+  - type: article
+    authors:
+      - family-names: Meegan
+        given-names: C.
+    title: "The Fermi Gamma-Ray Burst Monitor"
+    journal: "The Astrophysical Journal"
+    volume: 702
+    issue: 1
+    pages: "791-804"
+    year: 2009
+    doi: "10.1088/0004-637X/702/1/791"
+
+  - type: article
+    authors:
+      - family-names: Benjamini
+        given-names: Y.
+      - family-names: Hochberg
+        given-names: Y.
+    title: "Controlling the false discovery rate: a practical and powerful approach to multiple testing"
+    journal: "Journal of the Royal Statistical Society: Series B"
+    volume: 57
+    issue: 1
+    pages: "289-300"
+    year: 1995

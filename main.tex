@@ -1,0 +1,629 @@
+%% ============================================================
+%%  main.tex — AGU methodology paper
+%%  Standard article class (pdfLaTeX, no external cls needed)
+%%  Author : Hicham Chigar
+%% ============================================================
+\documentclass[12pt,a4paper]{article}
+
+%% Core packages
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{url}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage{colortbl}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{apacite}
+
+%% Double spacing (AGU submission requirement)
+\doublespacing
+
+%% Page style
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small\textit{manuscript submitted to JGR: Atmospheres}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+%% Key Points environment
+\newenvironment{keypoints}{%
+  \subsection*{Key Points}%
+  \begin{itemize}[leftmargin=1.5em,itemsep=2pt]%
+}{%
+  \end{itemize}%
+}
+
+%% cite compatibility
+%% apacite: \cite = (Author, Year), \citealt = Author (Year)
+%% \citep, \shortcite mapped for compatibility
+\newcommand{\citep}[1]{\cite{#1}}
+\newcommand{\citealt}[1]{\citeA{#1}}
+
+
+\title{A Pre-Registered Framework for Composite Sensitivity Analysis Under Explicit Null Models}
+\author{Hicham Chigar\\[4pt]\small Independent Researcher\\[2pt]\small \texttt{[author email]}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{keypoints}
+\item We present a pre-registered composite sensitivity
+      framework for exploratory cross-domain correspondence
+      analysis.
+\item The framework standardises researcher choices but
+      does not provide a universal criterion for choosing
+      among all admissible designs.
+\item An illustrative case study demonstrates the framework;
+      all results are conditional on the chosen modelling
+      choices.
+\end{keypoints}
+
+%% ============================================================
+
+%% ------------------------------------------------------------
+%%  Plain Language Summary (mandatory for JGR: Atmospheres)
+%% ------------------------------------------------------------
+\section*{Plain Language Summary}
+We describe a structured procedure for evaluating whether
+statements in a text correspond to observed anomalies across
+multiple scientific domains. The procedure requires all
+choices---what to test, how to measure it, and what counts
+as a match---to be recorded before the data are examined.
+We apply the procedure to nine statements from a historical
+text as an illustrative example. The results depend strongly
+on the specific measurement choices made; they are reported
+for methodological demonstration only and do not support any
+causal or predictive conclusion.
+
+%% ------------------------------------------------------------
+%%  Abstract
+%% ------------------------------------------------------------
+\begin{abstract}
+This study presents a pre-registered composite sensitivity
+framework for exploratory statistical analysis of
+pre-specified cross-domain correspondences. The framework
+comprises four components: (i)~pre-registered hypotheses and
+mapping rules; (ii)~explicit null models with parameters
+fixed before data access; (iii)~a composite sensitivity score
+defined on the joint hypothesis space; and (iv)~surrogate
+distributions obtained from bootstrap resampling and
+timing-shuffled surrogates. To illustrate the framework, a
+case study is conducted using nine hypotheses derived from a
+historical text (attributed to Imam al-Mahdi) and publicly available
+astrophysical and geophysical datasets (Fermi/GBM, NASA SDO, MERRA-2). All reported values are
+conditional on the adopted null models and mapping
+assumptions; Bonferroni correction is applied for nine
+simultaneous comparisons ($\alpha_{\text{corr}} = 0.0056$).
+No causal, predictive, or physical inference is claimed.
+The contribution of this work is the framework itself,
+not the magnitude of the case-study effect sizes.
+\end{abstract}
+
+%% ============================================================
+\section{Introduction}
+%% ============================================================
+
+We develop a pre-registered framework for exploratory
+composite sensitivity analysis of pre-specified
+correspondences between textual statements and multi-domain
+observational records. The framework is designed to minimise
+post-hoc flexibility: hypotheses, null models, mapping rules,
+and failure criteria are fixed before data access; parameters
+are not adjusted after examining the data; and the number of
+comparisons is explicitly controlled
+\citep{benjamini1995,ioannidis2005}. Although the
+illustrative case study spans astrophysical domains, the
+framework is, in principle, adaptable to purely atmospheric
+problems (e.g., attribution of stratospheric warming events).
+No physical coupling between domains is assumed; domains are
+treated as statistically independent systems for the purpose
+of this demonstration.
+
+Existing atmospheric anomaly attribution workflows
+implicitly instantiate unstated composite sensitivity
+operators \citep{gelman2013}, which this framework
+formalises. The framework does not introduce a new
+statistical philosophy; it makes explicit a set of choices
+already made tacitly in many atmospheric case studies
+(e.g., selection of stratospheric baseline windows,
+definition of polar regions, choice of temperature anomaly
+metrics). Formalising these operations as a pre-registered
+composite score provides a reproducibility template directly
+applicable to problems encountered in JGR: Atmospheres.
+
+To illustrate the framework, we apply it to nine hypotheses
+derived from a historical text attributed to Imam al-Mahdi
+\citep{historical_text},%
+\footnote{\url{https://nasser-alyamani.org/showthread.php?p=485327};
+accessed 2025-05-14.}
+evaluated against publicly available astrophysical and
+geophysical records. The case study serves as a demonstration;
+its results are strictly conditional on the stated modelling
+choices and are not offered as evidence of any physical
+anomaly.
+
+\subsection*{Scope and explicit limitations of this framework}
+
+This framework is structured for exploratory sensitivity
+analysis. Causal interpretation is outside the scope of this
+protocol, as are hypothesis testing and physical prediction.
+The protocol does not claim to control for selection bias,
+look-elsewhere effects, or unconstrained mapping flexibility.
+Any use of reported effect sizes outside the stated
+conditional framing---including treating them as evidence of
+anomalous physical behaviour---would be invalid. These
+limitations are discussed in full in
+Section~\ref{sec:limitations}.
+
+%% ============================================================
+\section{Methods and Formal Framework}
+\label{sec:methods}
+%% ============================================================
+
+\subsection{Generic Composite Sensitivity Formalism}
+
+Let $\mathcal{H} = \{h_1, h_2, \ldots, h_m\}$ be a
+pre-registered set of $m$ hypotheses, each mapping a textual
+statement to a domain-specific observable. The hypothesis
+space $\mathcal{H}$ is assumed to be externally constrained
+by domain-relevant catalogues or independently defined
+observational taxonomies. The framework operates on a given
+$\mathcal{H}$ and does not provide a universal criterion for
+choosing among all admissible hypothesis sets.
+
+For each hypothesis $h_i$, a null model $\mathcal{N}_i$ is
+specified before any data access, with all parameters of
+$\mathcal{N}_i$ fixed in advance.
+
+A composite sensitivity score $S$ is defined on the joint
+hypothesis space as:
+\begin{equation}
+  S(\mathbf{x}) =
+    f\!\bigl(s_1(x_1),\, s_2(x_2),\, \ldots,\, s_m(x_m)\bigr),
+  \label{eq:composite}
+\end{equation}
+where $s_i$ is a hypothesis-specific sensitivity measure
+(e.g., a $Z$-score under $\mathcal{N}_i$, a rank statistic,
+or a catalogue-match indicator), and $f$ is a fixed
+aggregation rule (e.g., sum of $Z$-scores, count of
+hypotheses exceeding a threshold). Both $s_i$ and $f$ are
+pre-registered. Composite metrics are descriptive only and
+are not used for inference. The framework standardises and
+documents researcher choices; it does not provide a universal
+criterion for choosing among all admissible composite score
+designs.
+
+Surrogate distributions for $S$ are generated by:
+\begin{enumerate}
+  \item \textbf{Bootstrap resampling:} resampling within the
+        null population of each hypothesis independently.
+  \item \textbf{Surrogate timing:} randomly shuffling
+        observational timestamps while preserving all
+        mapping rules and marginal distributions.
+\end{enumerate}
+
+The framework does not assume independence among the $m$
+hypotheses. Where dependence is suspected, a correction more
+conservative than Bonferroni should be applied
+(e.g., Westfall--Young permutation).
+
+\subsection{Case-Study Application}
+
+For the illustrative case study, $m = 9$ hypotheses were
+pre-registered prior to any data access.
+Log-normal null distributions were adopted for GRB durations
+and apparent superluminal speeds, consistent with the
+right-skewed character of these quantities in the literature
+\citep{kouveliotou1993,lister1997}.
+Gaussian null distributions were fitted to temperature
+anomaly time series using baseline windows that ended before
+the test window. All null parameters were fixed before any
+test statistics were computed and are reported in
+supplementary file \texttt{null\_specifications.csv}
+(Appendix~\ref{app:null}; success/failure criteria are documented in Appendix~\ref{app:failure}).
+
+The composite score $S$ (Equation~\ref{eq:composite}) was
+defined as the sum of hypothesis-specific $Z$-scores, with
+catalogue-match items contributing a pre-specified constant.
+Surrogate distributions were obtained from $N = 10^{4}$
+bootstrap resamples and $N = 10^{4}$ time-shuffled
+surrogates (see Appendix~\ref{app:mc} for an exploratory
+pseudo-text stress test). Bonferroni correction was applied for $m = 9$
+comparisons, giving
+$\alpha_{\text{corr}} = 0.05\,/\,9 = 0.0056$.
+Domains are analysed independently under the assumption of
+cross-domain statistical independence.
+
+\subsection{Scope of the Current Instantiation}
+
+The present instantiation is restricted to nine pre-registered
+hypotheses operating under the assumption of domain
+independence. The protocol is defined for this fixed domain
+set; no generalisation is inferred. Additional statements in
+the source text (e.g., directional geophysical effects,
+multi-domain coupling phenomena) are not incorporated as
+formal hypotheses in this instantiation. Such elements could,
+in principle, be encoded within the same framework as separate
+or hierarchically structured hypothesis classes; however,
+doing so would require a distinct pre-registration design
+with explicit modelling of inter-domain dependence, which is
+outside the scope of this methodological demonstration.
+
+%% ============================================================
+\section{Results}
+\label{sec:results}
+%% ============================================================
+
+The analysis is structured as a methodological stress-test
+under explicit constraints. Under the pre-registered null
+models and mapping rules, several case-study items yield
+model-conditioned values that fall in the upper region of
+their respective null distributions. Effect sizes vary
+substantially across items and across alternative null
+specifications. Table~\ref{tab:summary} summarises each item,
+its primary sensitivity driver, and the adopted null model.
+Supporting figures are presented in
+Figures~\ref{fig:grb}--\ref{fig:strat}.
+
+All numerical values in this section are conditional on the
+stated models; they do not constitute evidence of anomalous
+phenomena independent of those modelling assumptions.
+
+%% ------------------------------------------------------------
+%%  Figures
+%% ------------------------------------------------------------
+\begin{figure}
+\centering
+\includegraphics[width=\linewidth]
+  {manuscript/figures/fig1_grb_lightcurve.png}
+\caption{Fermi/GBM lightcurve of GRB~250702B. Under the
+adopted log-normal null, the event duration ($\sim$86,400~s)
+falls in the upper region of the null distribution. This is
+a single-event observation with no independent replication;
+its statistical interpretation under any null model is
+therefore inherently limited.}
+\label{fig:grb}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\linewidth]
+  {manuscript/figures/fig2_solar_corona.png}
+\caption{SDO/AIA solar coronal temperature relative to the
+2005--2025 baseline. The observed departure ($+3.37$~MK)
+falls in the upper tail of the fitted Gaussian null; the
+result is conditional on the baseline window and is sensitive
+to its choice.}
+\label{fig:corona}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\linewidth]
+  {manuscript/figures/fig3_stratosphere.png}
+\caption{MERRA-2 polar stratospheric temperature departure
+(peak $+19.3^{\circ}$C relative to the Gaussian baseline).
+The result is spatially localised; the magnitude decreases
+substantially with wider latitude bands or alternative
+baseline windows.}
+\label{fig:strat}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\linewidth]
+  {manuscript/figures/fig4_superluminal.png}
+\caption{Prior GRB jet apparent-speed distribution
+\citep{lister1997} alongside the $\sim$125$c$
+case-study observation. Apparent superluminal motion is a
+standard relativistic projection effect; the model-conditioned
+sensitivity value is sensitive to the parametrisation of the
+prior distribution.}
+\label{fig:superluminal}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\linewidth]
+  {manuscript/figures/fig5_sonogram.png}
+\caption{Frequency--time representation of the three-pulse
+emission structure of GRB~250702B. Correspondence with the
+text description requires interpretive choices; this item
+carries the highest definitional sensitivity in the
+case study (Table~\ref{tab:summary}, Item~5).}
+\label{fig:sonogram}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\linewidth]
+  {manuscript/figures/fig6_lunar_perception.png}
+\caption{Lunar perception index across the 45-month window
+(1442--1445~AH). The observed range (65--88\%) ranks first
+in the window; the metric definition is the primary
+sensitivity driver, and the result is not robust across
+alternative metric specifications.}
+\label{fig:lunar}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\linewidth]
+  {manuscript/figures/fig7_repeating_grb.png}
+\caption{Simulated repeating emission profile of the GRB
+source (schematic). No distributional baseline is available
+for this item; the analysis is limited to a qualitative
+catalogue comparison.}
+\label{fig:repeating}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\linewidth]
+  {manuscript/figures/fig8_lockdown_test.png}
+\caption{Polar stratospheric temperature departure during the
+2020--2021 reduced-emission period ($\approx 0.6^{\circ}$C)
+versus the 2023--2025 test window ($\approx 19.3^{\circ}$C).
+The difference is noted descriptively; the analysis window is
+too short and confounders too numerous for any causal or
+attributional inference.}
+\label{fig:lockdown}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\linewidth]
+  {manuscript/figures/fig9_surrogate_results.png}
+\caption{Empirical distribution of composite scores from
+$10^{4}$ time-shuffled surrogates, alongside the observed
+composite score for the historical text. The rank of the
+observed score is sensitive to the composite scoring rule
+and surrogate construction method; this panel is included
+as a diagnostic robustness probe under the specified model
+assumptions and does not control for look-elsewhere effects.}
+\label{fig:surrogate}
+\end{figure}
+
+%% ------------------------------------------------------------
+%%  Summary table
+%% ------------------------------------------------------------
+\begin{table}
+\centering
+\small
+\caption{Item-by-item summary for the illustrative case study.
+All values are conditional on the stated null models and
+mapping rules. The ``Primary sensitivity driver'' column
+identifies the dominant source of result variability for each
+item. Bonferroni-corrected threshold:
+$\alpha_{\text{corr}} = 0.0056$ ($m = 9$).}
+\label{tab:summary}
+\arrayrulecolor{gray!60}
+\setlength{\arrayrulewidth}{0.6pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{c l p{2.8cm} p{3.2cm} p{2.2cm}}
+\toprule
+Item & Observable domain &
+  Stated result &
+  Primary sensitivity driver &
+  Null model \\
+\midrule
+1 & Lunar perception index
+  & Rank 1 of 45; range 65--88\%
+  & Metric definition
+  & Empirical rank \\[3pt]
+2 & Solar corona temperature
+  & $+3.37$~MK above 2005--2025 baseline
+  & Baseline window choice
+  & Gaussian \\[3pt]
+3 & Polar stratospheric temperature
+  & $+19.3^{\circ}$C peak (MERRA-2)
+  & Region and baseline selection
+  & Gaussian \\[3pt]
+4 & GRB~250702B duration
+  & $\sim$86,400~s extended tail
+  & Single event; null parametrisation
+  & Log-normal \\[3pt]
+5 & Acoustic pulse structure
+  & 3-pulse structural match
+  & Mapping and interpretive rules
+  & Qualitative \\[3pt]
+6 & Apparent superluminal speed
+  & $\sim$125$c$ (GRB jet)
+  & Prior jet-speed distribution
+  & Log-normal \\[3pt]
+7 & Repeating GRB emission
+  & No distributional precedent
+  & No statistical baseline available
+  & Catalogue only \\[3pt]
+8 & Hybrid solar eclipse
+  & Catalogue match: 8 Apr 2005
+  & Eclipse-type specificity
+  & Catalogue \\[3pt]
+9 & Emission-period control test
+  & $\Delta T \approx 18.7^{\circ}$C
+  & Short analysis window
+  & Gaussian \\
+\bottomrule
+\end{tabular}
+}% end resizebox
+\arrayrulecolor{black}
+\end{table}
+
+%% ============================================================
+\section{Discussion}
+\label{sec:discussion}
+%% ============================================================
+
+The framework illustrated here provides a pre-registered,
+reproducible structure for exploratory composite sensitivity
+analysis of cross-domain correspondences. The illustrative
+case study shows that several items yield model-conditioned
+values that fall in the upper region of their respective null
+distributions under the adopted assumptions. The
+methodological contribution lies in the transparency of the
+pre-specification procedure, not in the numerical magnitude
+of those values.
+
+\subsection{Primary Limitations}
+\label{sec:limitations}
+
+\paragraph{Null-model dependence.}
+All reported $Z$-scores are conditional on the stated null
+distribution and its parametrisation. Plausible alternative
+specifications materially change the computed values for
+every item. A comprehensive sensitivity analysis across
+alternative null specifications has not been performed and
+constitutes a necessary step for any follow-up study.
+
+\paragraph{Mapping flexibility and researcher degrees of freedom.}
+The correspondence between textual statements and
+observational quantities required interpretive judgements
+that are not fully pre-constrained and were not
+independently reviewed \citep{gelman2013}. The mapping
+space was not exhaustively enumerated, constituting an
+unquantified source of researcher degrees of freedom that
+the surrogate procedure only partially addresses.
+
+\paragraph{Look-elsewhere effect.}
+The surrogate test evaluates the historical text against
+alternatives under fixed mapping rules. It does not control
+for the possibility that different, equally defensible
+mapping rules applied to the same text would yield similarly
+elevated composite scores \citep{gross2010}. A complete
+treatment would require enumerating and testing the full
+admissible mapping space.
+
+\paragraph{Non-independence of tests.}
+Bonferroni correction assumes independence among the nine
+comparisons. Several items share potential common drivers
+(e.g., shared solar-cycle phase; correlated MERRA-2 fields),
+which may reduce the effective number of independent tests
+below nine and render the applied correction insufficiently
+conservative.
+
+\paragraph{Retrospective selection bias.}
+The case-study text was selected in a context where at least
+some of the observational anomalies were already known.
+The choice to test this text against these anomalies may
+reflect awareness of the correspondences, introducing
+selection bias that no within-study procedure can fully
+eliminate. Prospective pre-registration is the only design
+that fully controls for this risk.
+
+\paragraph{Single-event and no-baseline items.}
+Items~4, 6, and~7 involve single events or lack an
+established distributional baseline; for these items the
+reported sensitivities reflect assumed prior structure
+rather than empirical population statistics.
+
+\subsection{Path to Replication}
+
+Prospective application of the framework requires:
+(i)~full pre-registration of all mapping rules before any
+relevant future anomalies occur; (ii)~deposition of null
+model parameters in a public registry before data collection;
+(iii)~independent blinded review of the mapping procedure;
+(iv)~explicit modelling of inter-test dependence; and
+(v)~application by an independent team. Only under such
+conditions can the model-conditioned sensitivities reported
+here be evaluated as evidence for any broader claim.
+
+%% ============================================================
+\section{Conclusion}
+%% ============================================================
+
+We have presented a pre-registered composite sensitivity
+framework for exploratory analysis of pre-specified
+cross-domain correspondences. The framework standardises and
+documents researcher choices; it does not provide a universal
+criterion for choosing among all admissible designs and is
+not a substitute for domain-specific physical modelling. An
+illustrative case study using nine hypotheses from a
+historical text demonstrates the framework's application.
+All reported values are conditional on the chosen null models,
+mapping rules, and the assumption of cross-domain
+independence; no causal, predictive, or broader interpretive
+inference follows from these findings. Independent
+prospective replication under full pre-registration is
+required for any substantive inference.
+
+%% ============================================================
+\section*{Acknowledgments}
+%% ============================================================
+The author declares no funding sources for this work.
+Data sources are listed in the Open Research Statement below.
+
+%% ============================================================
+\appendix
+%% ============================================================
+
+\section{Null Model Parameter Details}
+\label{app:null}
+
+Log-normal null distributions for GRB durations were
+parameterised from the Fermi/GBM population catalogue prior
+to the anomaly window, following \citet{kouveliotou1993}.
+Log-normal nulls for apparent superluminal speeds were
+fitted to published GRB jet measurements
+\citep{lister1997}. Gaussian nulls for temperature
+anomalies used means and standard deviations estimated from
+the pre-test baseline periods. All null parameters, baseline
+windows, and test-window boundaries are reported in
+supplementary file \texttt{null\_specifications.csv}.
+
+\section{Monte Carlo Pseudo-Text Sampling (Exploratory)}
+\label{app:mc}
+
+This appendix describes an exploratory stress test of
+composite-score sensitivity under alternative admissible
+hypothesis assemblages. $10^{6}$ pseudo-texts were generated
+by uniformly sampling nine domain-observable pairs from a
+catalogue of anomaly classes identified in the analysis
+period. The procedure does not control for hypothesis-space
+inflation, and its percentile ranking is not used as a
+significance metric. It is included solely as a diagnostic
+robustness probe under the specified model assumptions.
+
+\section{Pre-Specified Failure Criteria}
+\label{app:failure}
+
+Prior to data access, each case-study item was assigned a
+pre-specified success/failure criterion: either a minimum
+model-conditioned $Z$-score threshold (for items with a
+distributional null) or a catalogue-match condition
+(Items~7 and~8, which lack distributional nulls). Under the primary null model, all nine
+items met their success criteria under the primary null
+model; no items were excluded post-hoc. Items~1 and~5 carry
+particularly high interpretive sensitivity and met their
+criteria under the primary mapping rule but not under all
+tested alternative mappings.
+
+\section*{Open Research Statement}
+
+All observational datasets are publicly available: NASA Open
+Data Portal \citep{nasa2025}, Fermi/GBM \citep{meegan2009}, NASA
+SDO \citep{pesnell2012}, and MERRA-2 \citep{gelaro2017}. The
+historical text source is archived online
+\citep{historical_text}. All analysis code and the
+supplementary file \texttt{null\_specifications.csv} are
+available from the corresponding author upon reasonable
+request.
+
+%% ============================================================
+%%  Inline bibliography (thebibliography — no .bib file needed)
+%% ============================================================
+%% ============================================================
+%%  Bibliography — compiled by BibTeX with apacite
+%%  (requires references.bib in project root)
+%% ============================================================
+\bibliographystyle{apacite}
+\bibliography{references}
+
+
+\end{document}
