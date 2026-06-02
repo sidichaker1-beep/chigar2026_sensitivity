@@ -1,31 +1,28 @@
-```markdown
-# A Pre-Registered Framework for Composite Sensitivity Analysis Under Explicit Null Models
+A Pre-Registered Framework for Composite Sensitivity Analysis Under Explicit Null Models
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20511166.svg)](https://doi.org/10.5281/zenodo.20511166)
+""DOI" (https://zenodo.org/badge/DOI/10.5281/zenodo.20511166.svg)" (https://doi.org/10.5281/zenodo.20511166)
 
-**Author:** Hicham Chigar  
-**Status:** Submitted to *JGR: Atmospheres* (AGU), 2026  
-**License:** CC BY 4.0  
-**DOI:** [10.5281/zenodo.20511166](https://doi.org/10.5281/zenodo.20511166)
+Author: Hicham Chigar
+Status: Manuscript archived on Zenodo (Version 3.0) and submitted to JGR: Atmospheres (AGU), 2026
+License: CC BY 4.0
+DOI: "10.5281/zenodo.20511166" (https://doi.org/10.5281/zenodo.20511166)
 
 ---
 
-## Overview
+Overview
 
 This repository contains the complete manuscript source and figures for:
 
-> Chigar, H. (2026). *A Pre-Registered Framework for Composite Sensitivity Analysis Under Explicit Null Models: An Illustrative Cross-Domain Case Study.* Submitted to *Journal of Geophysical Research: Atmospheres.*
+«Chigar, H. (2026). A Pre-Registered Framework for Composite Sensitivity Analysis Under Explicit Null Models: An Illustrative Cross-Domain Case Study. Manuscript archived on Zenodo (Version 3.0) and submitted to Journal of Geophysical Research: Atmospheres.»
 
-The paper presents a **pre-registered composite sensitivity framework** for exploratory statistical analysis of pre-specified cross-domain correspondences. All results are conditional on the stated null models and mapping assumptions; no causal or physical inference is claimed.
+The paper presents a pre-registered composite sensitivity framework for exploratory statistical analysis of pre-specified cross-domain correspondences. All results are conditional on the stated null models and mapping assumptions; no causal or physical inference is claimed.
 
-**Zenodo Archive (Version 3.0):**  
-[https://doi.org/10.5281/zenodo.20511166](https://doi.org/10.5281/zenodo.20511166)
+Zenodo Archive (Version 3.0):
+https://doi.org/10.5281/zenodo.20511166
 
 ---
 
-## Repository Structure
-
-```
+Repository Structure
 
 chigar2026_sensitivity/
 ├── manuscript/
@@ -46,69 +43,104 @@ chigar2026_sensitivity/
 ├── CITATION.cff
 └── .gitignore
 
-```
-
 ---
 
-## Compilation
+Compilation
 
-### Overleaf
-1. Upload the entire `manuscript/` folder while preserving the directory structure.
-2. Set the compiler to **pdfLaTeX**.
+Overleaf
+
+1. Upload the entire "manuscript/" folder while preserving the directory structure.
+2. Set the compiler to pdfLaTeX.
 3. Compile twice to resolve citations and references.
 
-### Local (pdfLaTeX + BibTeX)
-```bash
+Local (pdfLaTeX + BibTeX)
+
 cd manuscript
 pdflatex main.tex
 bibtex main
 pdflatex main.tex
 pdflatex main.tex
-```
 
 Requirements
 
-· geometry, graphicx, amsmath, amssymb, booktabs, apacite, setspace, fancyhdr, xcolor, colortbl, enumitem, caption, hyperref
-· All packages are available through standard TeX Live and MiKTeX distributions.
+- geometry
+- graphicx
+- amsmath
+- amssymb
+- booktabs
+- apacite
+- setspace
+- fancyhdr
+- xcolor
+- colortbl
+- enumitem
+- caption
+- hyperref
+
+All packages are available through standard TeX Live and MiKTeX distributions.
+
+---
 
 Data Availability
 
 All observational datasets used in the study are publicly available:
 
-Dataset Source
-Fermi/GBM https://fermi.gsfc.nasa.gov/
-NASA SDO/AIA https://sdo.gsfc.nasa.gov/
-MERRA-2 https://gmao.gsfc.nasa.gov/reanalysis/MERRA-2/
-NASA Open Data Portal https://data.nasa.gov/
+Dataset| Source
+Fermi/GBM| https://fermi.gsfc.nasa.gov/
+NASA SDO/AIA| https://sdo.gsfc.nasa.gov/
+MERRA-2| https://gmao.gsfc.nasa.gov/reanalysis/MERRA-2/
+NASA Open Data Portal| https://data.nasa.gov/
 
-The historical text used for hypothesis extraction is archived at: https://nasser-alyamani.org/showthread.php?p=485327 (accessed 2025-05-14). No endorsement of content is implied.
+The historical text used for hypothesis extraction is archived at:
 
-Supplementary null model specifications (null_specifications.csv) are described in the manuscript and may be obtained from the author.
+https://nasser-alyamani.org/showthread.php?p=485327
+
+(accessed 2025-05-14)
+
+No endorsement of content is implied.
+
+Supplementary null model specifications ("null_specifications.csv") are described in the manuscript and may be obtained from the author.
+
+---
 
 Key Methodological Constraints
 
-· All nine hypotheses were pre-registered before data access
-· All reported values are conditional on stated null models and mapping rules
-· No causal, predictive, or physical inference is claimed
-· Bonferroni correction applied: α_corr = 0.05 / 9 = 0.0056
-· Domains are treated as statistically independent systems
-· The manuscript is intended as a methodological contribution rather than evidence for any physical anomaly
+- All nine hypotheses were pre-registered before data access.
+- All reported values are conditional on stated null models and mapping rules.
+- No causal, predictive, or physical inference is claimed.
+- Bonferroni correction applied: αcorr = 0.05 / 9 = 0.0056.
+- Domains are treated as statistically independent systems.
+- The manuscript is intended as a methodological contribution rather than evidence for any physical anomaly.
+
+---
 
 Zenodo Record
 
-Current archived release (Version 3.0): DOI: 10.5281/zenodo.20511166
+Current archived release (Version 3.0)
+
+DOI: https://doi.org/10.5281/zenodo.20511166
+
+GitHub Repository
+
+https://github.com/sidichaker1-beep/chigar2026_sensitivity
+
+This Zenodo archive represents the citable Version 3.0 release associated with the manuscript and repository.
+
+---
 
 Citation
 
-See CITATION.cff for machine-readable citation metadata.
+See "CITATION.cff" for machine-readable citation metadata.
 
-Plain-text citation:
+Plain-text citation
 
-Chigar, H. (2026). A Pre-Registered Framework for Composite Sensitivity Analysis Under Explicit Null Models. Zenodo. https://doi.org/10.5281/zenodo.20511166
+Chigar, H. (2026).
+A Pre-Registered Framework for Composite Sensitivity Analysis Under Explicit Null Models.
+Zenodo.
+https://doi.org/10.5281/zenodo.20511166
 
-BibTeX:
+BibTeX
 
-```bibtex
 @misc{chigar2026framework,
   author       = {Chigar, Hicham},
   title        = {A Pre-Registered Framework for Composite Sensitivity Analysis Under Explicit Null Models},
@@ -118,7 +150,8 @@ BibTeX:
   doi          = {10.5281/zenodo.20511166},
   url          = {https://doi.org/10.5281/zenodo.20511166}
 }
-```
+
+---
 
 License
 
@@ -127,5 +160,3 @@ This work is licensed under the Creative Commons Attribution 4.0 International L
 https://creativecommons.org/licenses/by/4.0/
 
 You are free to share and adapt the material provided appropriate attribution is given to the author.
-
-```
